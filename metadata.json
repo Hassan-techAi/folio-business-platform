@@ -1,0 +1,6 @@
+{
+  "name": "Folio",
+  "description": "See clearly. Decide better. Complete business management and intelligence platform for sales, customers, finance, inventory, billing, analytics, and operations.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
