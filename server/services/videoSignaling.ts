@@ -350,5 +350,23 @@ export function attachVideoSignaling(server: HttpServer): WebSocketServer {
     });
   });
 
+  // Keep WebSocket signaling connections alive behind reverse proxies (e.g. Render idle timeout)
+  const heartbeatInterval = setInterval(() => {
+    for (const client of wss.clients) {
+      if (client.readyState === WebSocket.OPEN) {
+        try {
+          client.ping();
+        } catch {
+          // Ignore broken pipe; close event handles cleanup
+        }
+      }
+    }
+  }, 25_000);
+  heartbeatInterval.unref();
+
+  wss.on('close', () => {
+    clearInterval(heartbeatInterval);
+  });
+
   return wss;
 }

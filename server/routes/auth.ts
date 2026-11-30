@@ -955,7 +955,7 @@ router.post('/login', loginLimiter, async (req, res) => {
 });
 
 function resolveSafeAppOrigin(req: { headers: Record<string, string | string[] | undefined>; protocol?: string }): string {
-  const configured = (process.env.APP_URL || '').trim().replace(/\/$/, '');
+  const configured = (process.env.APP_URL || process.env.RENDER_EXTERNAL_URL || '').trim().replace(/\/$/, '');
   if (configured && configured !== 'MY_APP_URL' && /^https?:\/\//i.test(configured)) {
     return configured;
   }

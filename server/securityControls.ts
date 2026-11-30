@@ -78,6 +78,7 @@ export function strictCorsGuard(req: Request, res: Response, next: NextFunction)
   const host = req.headers.host;
   const forwardedHost = typeof req.headers['x-forwarded-host'] === 'string' ? req.headers['x-forwarded-host'].split(',')[0].trim() : '';
   const appUrl = (process.env.APP_URL || '').trim().replace(/\/$/, '');
+  const renderUrl = (process.env.RENDER_EXTERNAL_URL || '').trim().replace(/\/$/, '');
   const allowedOrigins = new Set<string>();
   if (host) {
     allowedOrigins.add(`http://${host}`);
@@ -89,6 +90,9 @@ export function strictCorsGuard(req: Request, res: Response, next: NextFunction)
   }
   if (appUrl && appUrl !== 'MY_APP_URL') {
     allowedOrigins.add(appUrl);
+  }
+  if (renderUrl) {
+    allowedOrigins.add(renderUrl);
   }
 
   if (allowedOrigins.has(origin)) {

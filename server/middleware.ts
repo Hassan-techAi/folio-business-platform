@@ -67,6 +67,7 @@ function isTrustedCookieMutation(req: Request): boolean {
       ? req.headers['x-forwarded-host'].split(',')[0].trim()
       : '';
   const appUrl = (process.env.APP_URL || '').trim().replace(/\/$/, '');
+  const renderUrl = (process.env.RENDER_EXTERNAL_URL || '').trim().replace(/\/$/, '');
   const trusted = new Set<string>();
   if (host) {
     trusted.add(`http://${host}`);
@@ -78,6 +79,9 @@ function isTrustedCookieMutation(req: Request): boolean {
   }
   if (appUrl && appUrl !== 'MY_APP_URL') {
     trusted.add(appUrl);
+  }
+  if (renderUrl) {
+    trusted.add(renderUrl);
   }
   return trusted.has(origin);
 }
